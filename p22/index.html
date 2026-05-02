@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Canvas Drawing</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    canvas { border: 2px solid #333; cursor: crosshair; display: block; margin-top: 10px; }
+    button { margin: 4px; padding: 6px 14px; }
+  </style>
+</head>
+<body>
+<h2>Canvas Drawing</h2>
+<label>Shape:</label>
+<select id="shape">
+  <option value="line">Line</option>
+  <option value="rect">Rectangle</option>
+</select>
+<label>Color:</label>
+<input type="color" id="color" value="#000000">
+<button onclick="clearCanvas()">Clear</button>
+<canvas id="canvas" width="700" height="400"></canvas>
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false, startX, startY;
+  let snapshot;
+
+  canvas.addEventListener('mousedown', e => {
+    drawing = true;
+    const r = canvas.getBoundingClientRect();
+    startX = e.clientX - r.left;
+    startY = e.clientY - r.top;
+    snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  });
+
+  canvas.addEventListener('mousemove', e => {
+    if (!drawing) return;
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    ctx.putImageData(snapshot, 0, 0);
+    ctx.strokeStyle = document.getElementById('color').value;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (document.getElementById('shape').value === 'line') {
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    } else {
+      ctx.strokeRect(startX, startY, x - startX, y - startY);
+    }
+  });
+
+  canvas.addEventListener('mouseup', () => { drawing = false; });
+
+  function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+</script>
+</body>
+</html>

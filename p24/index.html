@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Age Calculator</title>
+  <style>body{font-family:Arial;padding:20px} input,button{padding:8px;margin:6px 0;display:block} #result{margin-top:16px;font-size:18px;color:#333}</style>
+</head>
+<body>
+<h2>Age Calculator</h2>
+<label>Enter Birth Date:</label>
+<input type="date" id="dob">
+<button onclick="calcAge()">Calculate Age</button>
+<div id="result"></div>
+<script>
+function calcAge() {
+  const dob = new Date(document.getElementById('dob').value);
+  if (isNaN(dob)) { document.getElementById('result').textContent = "Please enter a valid date."; return; }
+  const now = new Date();
+  let years = now.getFullYear() - dob.getFullYear();
+  let months = now.getMonth() - dob.getMonth();
+  let days = now.getDate() - dob.getDate();
+  if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if (months < 0) { years--; months += 12; }
+  document.getElementById('result').textContent = `Age: ${years} year(s), ${months} month(s), ${days} day(s)`;
+}
+</script>
+</body>
+</html>

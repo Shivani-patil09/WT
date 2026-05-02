@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Array Operations</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, button { margin: 5px; padding: 6px; }
+    #output { background: #f4f4f4; padding: 10px; margin-top: 10px; white-space: pre; }
+  </style>
+</head>
+<body>
+<h2>Array Operations</h2>
+<label>Enter numbers (comma separated):</label><br>
+<input type="text" id="arr" value="5,3,8,1,9,2" size="30">
+<br>
+<button onclick="doOp('reverse')">Reverse</button>
+<button onclick="doOp('sort')">Sort</button>
+<button onclick="doOp('search')">Search</button>
+<input type="number" id="key" placeholder="Search value">
+<div id="output"></div>
+<script>
+  function getArr() {
+    return document.getElementById('arr').value.split(',').map(Number);
+  }
+  function doOp(op) {
+    let arr = getArr();
+    let result = '';
+    if (op === 'reverse') {
+      result = 'Reversed: ' + arr.reverse().join(', ');
+    } else if (op === 'sort') {
+      result = 'Sorted: ' + arr.sort((a, b) => a - b).join(', ');
+    } else if (op === 'search') {
+      let key = Number(document.getElementById('key').value);
+      let sorted = arr.sort((a, b) => a - b);
+      let idx = sorted.indexOf(key);
+      result = idx !== -1 ? `Found ${key} at index ${idx} (sorted array: ${sorted.join(', ')})` : `${key} not found`;
+    }
+    document.getElementById('output').textContent = result;
+  }
+</script>
+</body>
+</html>

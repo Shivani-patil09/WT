@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Traffic Signal</title>
+  <style>
+    body { font-family: Arial; display: flex; flex-direction: column; align-items: center; padding: 30px; background: #e8f4f8; }
+    .pole { width: 12px; height: 120px; background: #555; margin: 0 auto; }
+    .signal-box { background: #222; border-radius: 10px; padding: 14px; width: 80px; border: 3px solid #444; }
+    .light { width: 50px; height: 50px; border-radius: 50%; margin: 8px auto; background: #333; transition: box-shadow 0.3s, background 0.3s; }
+    .red.on    { background: #ff2200; box-shadow: 0 0 20px 8px #ff2200; }
+    .yellow.on { background: #ffcc00; box-shadow: 0 0 20px 8px #ffcc00; }
+    .green.on  { background: #00cc44; box-shadow: 0 0 20px 8px #00cc44; }
+    #status { margin-top: 16px; font-size: 20px; font-weight: bold; }
+    button { margin-top: 14px; padding: 8px 20px; cursor: pointer; }
+    .base { width: 100px; height: 16px; background: #555; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<h2>Traffic Signal</h2>
+<div class="signal-box">
+  <div class="light red" id="red"></div>
+  <div class="light yellow" id="yellow"></div>
+  <div class="light green" id="green"></div>
+</div>
+<div class="pole"></div>
+<div class="base"></div>
+<div id="status">STOP</div>
+<button onclick="toggleAuto()" id="btn">Start Auto</button>
+<script>
+  const states = [
+    { light: 'red',    label: 'STOP',     duration: 4000 },
+    { light: 'yellow', label: 'READY',    duration: 2000 },
+    { light: 'green',  label: 'GO',       duration: 4000 },
+    { light: 'yellow', label: 'SLOW DOWN',duration: 2000 }
+  ];
+  let idx = 0, timer = null;
+
+  function setLight(state) {
+    ['red','yellow','green'].forEach(l => document.getElementById(l).classList.remove('on'));
+    document.getElementById(state.light).classList.add('on');
+    document.getElementById('status').textContent = state.label;
+    document.getElementById('status').style.color = state.light === 'red' ? '#ff2200' : state.light === 'yellow' ? '#ffcc00' : '#00cc44';
+  }
+
+  function step() {
+    setLight(states[idx]);
+    timer = setTimeout(() => { idx = (idx + 1) % states.length; step(); }, states[idx].duration);
+  }
+
+  function toggleAuto() {
+    if (timer) { clearTimeout(timer); timer = null; document.getElementById('btn').textContent = 'Start Auto'; }
+    else { document.getElementById('btn').textContent = 'Stop Auto'; step(); }
+  }
+
+  setLight(states[0]);
+</script>
+</body>
+</html>

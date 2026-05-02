@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Style Switcher</title>
+  <style>
+    body { font-family: Arial; padding: 30px; transition: all 0.3s; }
+    input, select, textarea, button { display: block; margin: 10px 0; padding: 8px; width: 250px; }
+    h2 { margin-bottom: 20px; }
+    #controls { margin-bottom: 20px; }
+    #controls button { display: inline-block; width: auto; margin-right: 8px; padding: 8px 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+<div id="controls">
+  <button id="btn1">Style 1 (Light)</button>
+  <button id="btn2">Style 2 (Dark)</button>
+  <button id="btn3">Style 3 (Colorful)</button>
+</div>
+<h2>Sample Form</h2>
+<label>Name:</label>
+<input type="text" placeholder="Enter name">
+<label>Email:</label>
+<input type="email" placeholder="Enter email">
+<label>Message:</label>
+<textarea placeholder="Your message"></textarea>
+<button>Submit</button>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+  const styles = {
+    1: { background: '#ffffff', color: '#000000', fontFamily: 'Arial', fontSize: '14px' },
+    2: { background: '#1a1a2e', color: '#e0e0e0', fontFamily: 'Courier New', fontSize: '14px' },
+    3: { background: '#fff0f5', color: '#6a0080', fontFamily: 'Georgia', fontSize: '16px' }
+  };
+  $.each([1,2,3], function(_, n) {
+    $('#btn'+n).on('click', function() {
+      $('body, input, select, textarea, button').css(styles[n]);
+    });
+  });
+</script>
+</body>
+</html>
