@@ -21,6 +21,7 @@ public class OrderController {
 
     @PostMapping
     public Order create(@RequestBody Order order) {
+        order.setId(null);
         if (order.getStatus() == null) order.setStatus("PENDING");
         return repo.save(order);
     }
@@ -29,9 +30,8 @@ public class OrderController {
     public ResponseEntity<Order> update(@PathVariable Long id, @RequestBody Order updated) {
         return repo.findById(id).map(o -> {
             o.setCustomerName(updated.getCustomerName());
-            o.setProduct(updated.getProduct());
+            o.setProductName(updated.getProductName());
             o.setQuantity(updated.getQuantity());
-            o.setTotalPrice(updated.getTotalPrice());
             o.setStatus(updated.getStatus());
             return ResponseEntity.ok(repo.save(o));
         }).orElse(ResponseEntity.notFound().build());

@@ -7,20 +7,33 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class BookController {
-    @Autowired BookRepository repo;
+    @Autowired BookRepository bookRepository;
 
     @GetMapping("/")
-    public String home(Model m) { m.addAttribute("books", repo.findAll()); return "home"; }
+    public String home(Model model) {
+        model.addAttribute("featuredBooks", bookRepository.findAll());
+        return "home";
+    }
 
     @GetMapping("/catalog")
-    public String catalog(Model m) { m.addAttribute("books", repo.findAll()); return "catalog"; }
+    public String catalog(Model model) {
+        model.addAttribute("books", bookRepository.findAll());
+        return "catalog";
+    }
 
     @GetMapping("/register")
-    public String registerForm(Model m) { m.addAttribute("book", new Book()); return "register"; }
+    public String registerForm() {
+        return "register";
+    }
 
     @PostMapping("/register")
-    public String registerBook(@ModelAttribute Book book) { repo.save(book); return "redirect:/catalog"; }
+    public String registerBook(@ModelAttribute Book book) {
+        bookRepository.save(book);
+        return "redirect:/catalog";
+    }
 
     @GetMapping("/login")
-    public String login() { return "login"; }
+    public String login() {
+        return "login";
+    }
 }
